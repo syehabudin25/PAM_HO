@@ -17,19 +17,19 @@ import com.itera.pam.p7.db.AppDatabase
 
 @Composable
 fun Handson3Screen(database: AppDatabase) {
-    // TODO 1: buat val repository = remember { CatatanRepository(database) }
-    // TODO 2: collect repository.getAll() sebagai Compose state, misalnya:
-    //         val catatanList by repository.getAll().collectAsState(initial = emptyList())
-    // TODO 3: tampilkan `catatanList` dengan LazyColumn { items(catatanList) { catatan -> ... } }
-    //         setiap item: Text(catatan.judul), Text(catatan.isi),
-    //         Button("Hapus") { repository.hapus(catatan.id) }
-    // TODO 4: tambahkan 2 OutlinedTextField (judul, isi) + Button("Tambah")
-    //         yang memanggil repository.tambah(judul, isi) lalu mengosongkan field
-    // TODO 5: build & jalankan, tutup aplikasi, lalu buka lagi — catatan
-    //         yang kamu tambahkan harus tetap ada (itulah "offline-first")
-
-    Text(
-        "Belum diimplementasikan — lengkapi TODO 1-5 di atas",
-        modifier = Modifier.padding(16.dp)
-    )
+    val repository = remember { CatatanRepository(database) }
+    val catatanList by remember { repository.getAll() }.collectAsState(initial = emptyList())
+    var judul by remember { mutableStateOf("") }
+    var isi by remember { mutableStateOf("") }
+    Column(Modifier.padding(16.dp)) {
+        OutlinedTextField(judul, { judul = it }, label = { Text("Judul") })
+        OutlinedTextField(isi, { isi = it }, label = { Text("Isi") })
+        Button(onClick = { repository.tambah(judul, isi); judul = ""; isi = "" }) { Text("Tambah") }
+        LazyColumn {
+            items(catatanList) { c ->
+                Text(c.judul); Text(c.isi)
+                Button(onClick = { repository.hapus(c.id) }) { Text("Hapus") }
+            }
+        }
+    }
 }
