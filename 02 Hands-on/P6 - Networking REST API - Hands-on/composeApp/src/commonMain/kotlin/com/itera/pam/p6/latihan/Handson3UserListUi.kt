@@ -20,19 +20,20 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun Handson3Screen() {
-    // TODO 1: buat state holder: val holder = remember { UserListStateHolder() }
-    // TODO 2: collect state-nya: val state by holder.state.collectAsState()
-    // TODO 3: panggil holder.load() sekali saat pertama kali screen ini muncul,
-    //         pakai: LaunchedEffect(Unit) { holder.load() }
-    // TODO 4: buat scope coroutine untuk tombol retry:
-    //         val scope = rememberCoroutineScope()
-    // TODO 5: buat `when (state)` yang menangani 3 kasus:
-    //         - UiState.Loading -> CircularProgressIndicator()
-    //         - UiState.Success -> LazyColumn { items(state.users) { user -> ... } }
-    //         - UiState.Error   -> Text(state.message) + Button("Coba Lagi") yang
-    //                              memanggil scope.launch { holder.load() }
-
-    Column(modifier = Modifier.padding(16.dp)) {
-        Text("Belum diimplementasikan — lengkapi TODO 1-5 di atas")
+    val holder = remember { UserListStateHolder() }
+    val state by holder.state.collectAsState()
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(Unit) { holder.load() }
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        when (val s = state) {
+            UiState.Loading -> CircularProgressIndicator()
+            is UiState.Success -> LazyColumn {
+                items(s.users) { user -> Text("${user.name}, ${user.email}") }
+            }
+            is UiState.Error -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(s.message)
+                Button(onClick = { scope.launch { holder.load() } }) { Text("Coba Lagi") }
+            }
+        }
     }
 }
