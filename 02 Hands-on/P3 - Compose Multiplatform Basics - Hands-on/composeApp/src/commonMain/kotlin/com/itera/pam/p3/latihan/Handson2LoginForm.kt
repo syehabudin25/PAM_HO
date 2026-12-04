@@ -21,19 +21,28 @@ fun LoginForm(onLogin: (String, String) -> Unit) {
     var password by remember { mutableStateOf("") }
 
     Column(
-        modifier = Modifier.fillMaxWidth().padding(24.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // TODO 1: Text judul "Login"
-        // TODO 2: OutlinedTextField untuk username:
-        //         value = username, onValueChange = { username = it }, label = { Text("Username") }
-        // TODO 3: OutlinedTextField untuk password, tambahkan:
-        //         visualTransformation = PasswordVisualTransformation()
-        //         (butuh import androidx.compose.ui.text.input.PasswordVisualTransformation)
-        // TODO 4: Button "Login" dengan onClick = { onLogin(username, password) }
+        Text("Login", fontSize = 24.sp)
+        OutlinedTextField(
+            value = username,
+            onValueChange = { username = it },
+            label = { Text("Username") }
+        )
+        OutlinedTextField(
+            value = password,
+            onValueChange = { password = it },
+            label = { Text("Password") },
+            visualTransformation = PasswordVisualTransformation()
+        )
+        Button(onClick = { onLogin(username, password) }) {
+            Text("Login")
+        }
     }
 }
-
 @Composable
 fun Handson2Screen() {
     LoginForm(onLogin = { _, _ -> })

@@ -17,12 +17,15 @@ val daftarProdukContoh = listOf(
 
 @Composable
 fun ProdukItem(produk: Produk) {
-    // TODO 1: Bungkus dengan Card(modifier = Modifier.fillMaxWidth().padding(8.dp))
-    // TODO 2: Di dalam Card, buat Row(modifier = Modifier.padding(8.dp))
-    // TODO 3: Tambahkan kotak warna sbg pengganti gambar produk (belum ada Coil/AsyncImage):
-    //         Box(modifier = Modifier.size(80.dp).background(produk.warna))
-    // TODO 4: Tambahkan Column(modifier = Modifier.padding(start = 12.dp)) berisi
-    //         Text(produk.nama) dan Text(produk.harga, color = Color.Gray)
+    Card(modifier = Modifier.fillMaxWidth().padding(8.dp)) {
+        Row(modifier = Modifier.padding(8.dp)) {
+            Box(modifier = Modifier.size(80.dp).background(produk.warna))
+            Column(modifier = Modifier.padding(start = 12.dp)) {
+                Text(produk.nama)
+                Text(produk.harga, color = Color.Gray)
+            }
+        }
+    }
 }
 
 @Composable
