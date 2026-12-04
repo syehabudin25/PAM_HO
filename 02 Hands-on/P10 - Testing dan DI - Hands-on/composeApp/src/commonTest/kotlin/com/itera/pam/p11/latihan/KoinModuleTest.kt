@@ -15,6 +15,8 @@ import kotlin.test.Test
 // Tugas: pastikan `appModule` (package `di`) benar-benar bisa di-resolve oleh
 // Koin container, dan setiap dependency ter-hubung dengan benar.
 class KoinModuleTest : KoinTest {
+    private val counter: Counter by inject()
+    private val sessionLogger: SessionLogger by inject()
 
     // TODO 1: deklarasikan 2 property berikut:
     // private val counter: Counter by inject()
@@ -23,6 +25,7 @@ class KoinModuleTest : KoinTest {
     @BeforeTest
     fun setup() {
         // TODO 2: startKoin { modules(appModule) }
+        startKoin { modules(appModule) }
     }
 
     @AfterTest
@@ -32,7 +35,7 @@ class KoinModuleTest : KoinTest {
 
     @Test
     fun semuaDependencyDiAppModuleBerhasilDiResolve() {
-        // TODO 3: assertNotNull(counter) dan assertNotNull(sessionLogger)
-        TODO("Lengkapi test resolusi Koin module")
+        assertNotNull(counter)
+        assertNotNull(sessionLogger)
     }
 }
