@@ -1,38 +1,29 @@
-// Hands-on 2: Grouping & Aggregation
-// Tugas: Dari daftar transaksi, hitung total nominal per kategori.
-// Konsep: groupBy, sumOf, associateBy, Map
+// Hands-on 1: Transformasi Collection
+// Tugas: Dari daftar produk, tampilkan NAMA produk yang harganya di atas
+// sebuah threshold, terurut dari yang termurah ke termahal.
+// Konsep: filter, map, sortedBy
 
-data class Transaksi(val id: String, val kategori: String, val nominal: Int)
+data class Product(val nama: String, val harga: Int, val stok: Int)
 
-fun totalPerKategori(transaksi: List<Transaksi>): Map<String, Int> {
-    // TODO 1: Kelompokkan (groupBy) transaksi berdasarkan kategori
-    // TODO 2: Untuk setiap grup, jumlahkan (sumOf) nominal-nya
-    // Hasil akhir: Map<kategori, totalNominal>
-    val perKategori: Map<String, List<Transaksi>> = transaksi.groupBy { it.kategori }
+fun produkDiAtasHarga(produk: List<Product>, minHarga: Int): List<String> {
+    // TODO 1: Saring (filter) produk yang harga-nya > minHarga
+    // TODO 2: Urutkan (sortedBy) hasil saringan dari harga termurah
+    // TODO 3: Ubah (map) menjadi List<String> berisi nama produk saja
 
-    return perKategori.mapValues { (_, daftar) -> daftar.sumOf { it.nominal } }
-}
-
-fun transaksiById(transaksi: List<Transaksi>): Map<String, Transaksi> {
-    // TODO 3: Buat Map dari List, dengan `id` transaksi sebagai key,
-    //         menggunakan associateBy (agar bisa lookup transaksi via ID)
-
-    return transaksi.associateBy { it.id }
+    return emptyList()
 }
 
 fun main() {
-    val transaksi = listOf(
-        Transaksi("TRX01", "Makanan", 50_000),
-        Transaksi("TRX02", "Transportasi", 20_000),
-        Transaksi("TRX03", "Makanan", 35_000),
-        Transaksi("TRX04", "Hiburan", 100_000),
-        Transaksi("TRX05", "Transportasi", 15_000)
+    val katalog = listOf(
+        Product("Mouse Wireless", 75_000, 20),
+        Product("Keyboard Mechanical", 450_000, 5),
+        Product("Monitor 24 inch", 1_500_000, 3),
+        Product("USB Flashdisk 32GB", 60_000, 50),
+        Product("Webcam HD", 250_000, 8)
     )
 
-    println("Total per kategori: ${totalPerKategori(transaksi)}")
-    // Expected: {Makanan=85000, Transportasi=35000, Hiburan=100000}
-
-    val byId = transaksiById(transaksi)
-    println("Cari TRX03: ${byId["TRX03"]}")
-    // Expected: Transaksi(id=TRX03, kategori=Makanan, nominal=35000)
+    val hasil = produkDiAtasHarga(katalog, 100_000)
+    println("Produk dengan harga di atas Rp100.000 (termurah dulu):")
+    println(hasil)
+    // Expected: [Webcam HD, Keyboard Mechanical, Monitor 24 inch]
 }

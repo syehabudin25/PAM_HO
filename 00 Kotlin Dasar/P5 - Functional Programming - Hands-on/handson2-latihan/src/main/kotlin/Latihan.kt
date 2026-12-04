@@ -14,15 +14,11 @@ fun main() {
     // TODO 1: Buat `hasilLambda` dengan memfilter mahasiswa yang panjang
     // namanya genap (pakai lambda `{ it.length % 2 == 0 }`), lalu map ke
     // uppercase (pakai lambda `{ it.uppercase() }`).
-    val hasilLambda: List<String> = mahasiswa
-        .filter { it.length % 2 == 0 }
-        .map { it.uppercase() }
+    val hasilLambda: List<String> = TODO("Belum diimplementasikan")
 
     // TODO 2: Buat `hasilReference` dengan hasil YANG SAMA, tapi filter dan
     // map harus memakai function reference: ::isEvenLength dan ::toUpper.
-    val hasilReference: List<String> = mahasiswa
-        .filter(::isEvenLength)
-        .map(::toUpper)
+    val hasilReference: List<String> = TODO("Belum diimplementasikan")
 
     println("Lambda   : $hasilLambda")
     println("Reference: $hasilReference")

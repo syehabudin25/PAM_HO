@@ -1,5 +1,4 @@
 import kotlin.concurrent.thread
-import java.util.concurrent.atomic.AtomicInteger
 
 // Hands-on 1: Race Condition
 // Tugas: Dua thread meng-increment sebuah shared counter (var c) sebanyak
@@ -12,16 +11,16 @@ import java.util.concurrent.atomic.AtomicInteger
 // Gunakan salah satu: `synchronized(this) { }` ATAU `java.util.concurrent.atomic.AtomicInteger`.
 
 class Counter {
-    private var c = AtomicInteger(0)
+    private var c = 0
 
     fun increment() {
         // TODO 1: Bungkus baris di bawah supaya thread-safe
-        c.incrementAndGet()
+        c++
     }
 
     fun value(): Int {
         // TODO 2: Jika kamu memakai AtomicInteger, sesuaikan cara membaca nilainya di sini
-        return c.get()
+        return c
     }
 }
 
