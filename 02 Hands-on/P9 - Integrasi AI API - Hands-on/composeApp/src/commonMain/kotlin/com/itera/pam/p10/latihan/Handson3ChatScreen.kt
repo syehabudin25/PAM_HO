@@ -19,22 +19,55 @@ data class ChatMessage(val isUser: Boolean, val text: String)
 
 @Composable
 fun Handson3Screen() {
-    // TODO 1: Buat state `messages`: remember { mutableStateOf(listOf<ChatMessage>()) }
-    // TODO 2: Buat state `input` (String, awalnya "") dan `isLoading` (Boolean, awalnya false)
-    // TODO 3: Buat Column berisi:
-    //   - LazyColumn yang menampilkan semua `messages` (beda alignment untuk isUser=true/false)
-    //   - CircularProgressIndicator jika isLoading == true
-    //   - Row berisi OutlinedTextField(input) + Button("Kirim")
-    // TODO 4: Saat "Kirim" diklik:
-    //   - tambahkan ChatMessage(isUser = true, text = input) ke `messages`
-    //   - kosongkan `input`, set isLoading = true
-    //   - di dalam rememberCoroutineScope().launch { ... }, panggil
-    //     MockAiRepository().ask(pertanyaan), lalu tambahkan hasilnya sebagai
-    //     ChatMessage(isUser = false, text = hasil) ke `messages`
-    //   - set isLoading = false setelah selesai
+    var messages by remember { mutableStateOf(listOf<ChatMessage>()) }
+    var input by remember { mutableStateOf("") }
+    var isLoading by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    val repository = remember { MockAiRepository() }
+    Column(Modifier.fillMaxSize().padding(16.dp)) {
+        LazyColumn(Modifier.weight(1f)) {
+            items(messages) { m ->
+                Text(
+                    m.text,
+                    Modifier.fillMaxWidth(),
+                    textAlign = if (m.isUser) TextAlign.End else TextAlign.Start
+                )
+            }
+        }
+        if (isLoading) {CircularProgressIndicator()}
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            OutlinedTextField(
+                input,
+                { input = it },
+                Modifier.weight(1f)
+            )
+            Button(
+                enabled = !isLoading,
+                onClick = {
+                    val pertanyaan = input
 
-    Text(
-        "Belum diimplementasikan — lengkapi TODO 1-4 di atas",
-        modifier = Modifier.padding(16.dp)
-    )
+                    messages = messages + ChatMessage(
+                        isUser = true,
+                        text = pertanyaan
+                    )
+
+                    input = ""
+                    isLoading = true
+                    scope.launch {
+                        val hasil = repository.ask(pertanyaan)
+                            .getOrElse { "Gagal: ${it.message}" }
+                        messages = messages + ChatMessage(
+                            isUser = false,
+                            text = hasil
+                        )
+                        isLoading = false
+                    }
+                }
+            ) {
+                Text("Kirim")
+            }
+        }
+    }
 }
