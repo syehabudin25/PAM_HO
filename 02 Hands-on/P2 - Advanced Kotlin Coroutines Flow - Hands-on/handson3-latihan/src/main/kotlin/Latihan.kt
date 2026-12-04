@@ -11,21 +11,22 @@ import kotlinx.coroutines.flow.*
 class CounterManager {
     // TODO: Buat MutableStateFlow dengan nilai awal 0
     // private val _count = ???
+    private val _count = MutableStateFlow(0)
+    val count: StateFlow<Int> = _count.asStateFlow()
 
     // TODO: Expose sebagai StateFlow (read-only)
     // val count: StateFlow<Int> = ???
-
-    fun increment() {
+    fun increment() {_count.value++}
         // TODO: Tambah nilai count
-    }
+    
 
-    fun decrement() {
+    fun decrement() {if (_count.value > 0) _count.value--}     
         // TODO: Kurangi nilai count (minimum 0)
-    }
+    
 
-    fun reset() {
+    fun reset() {_count.value = 0}
         // TODO: Reset ke 0
-    }
+    
 }
 
 fun main() = runBlocking {
