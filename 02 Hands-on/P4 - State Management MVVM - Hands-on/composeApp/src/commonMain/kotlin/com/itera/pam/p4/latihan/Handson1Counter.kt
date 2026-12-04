@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 fun Handson1Screen() {
     // TODO: Deklarasikan state untuk count
     // var count by remember { mutableStateOf(0) }
+    var count by remember { mutableStateOf(0) }
 
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
@@ -35,19 +36,14 @@ fun Handson1Screen() {
         verticalArrangement = Arrangement.Center
     ) {
         Text("Latihan 1: Counter App dengan State")
+        Text("Count: $count")
 
         // TODO: Tampilkan nilai count, contoh: Text("Count: $count")
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { /* TODO: decrement, jangan sampai < 0 */ }) {
-                Text("-")
-            }
-            Button(onClick = { /* TODO: increment */ }) {
-                Text("+")
-            }
-            Button(onClick = { /* TODO: reset ke 0 */ }) {
-                Text("Reset")
-            }
+            Button(onClick = { count-- }, enabled = count > 0) { Text("-") }
+            Button(onClick = { count++ }) { Text("+") }
+            Button(onClick = { count = 0 }) { Text("Reset") }
         }
     }
 }

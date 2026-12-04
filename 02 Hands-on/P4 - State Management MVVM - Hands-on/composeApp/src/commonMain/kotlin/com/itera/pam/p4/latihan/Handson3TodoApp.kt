@@ -40,17 +40,18 @@ class TodoViewModel : ViewModel() {
     val uiState: StateFlow<TodoUiState> = _uiState.asStateFlow()
 
     fun onInputChange(text: String) {
-        // TODO: update _uiState.input dengan `text`, gunakan _uiState.update { it.copy(input = text) }
+        _uiState.update { it.copy(input = text) }
     }
 
     fun addTodo() {
-        // TODO: tambahkan Todo baru ke uiState.todos dari uiState.input (id boleh pakai todos.size),
-        //       lalu kosongkan input. Jangan tambahkan jika input blank.
+        if (_uiState.value.input.isBlank()) return
+        _uiState.update {
+            it.copy(todos = it.todos + Todo(it.todos.size, it.input, false), input = "")
+        }
     }
 
-    fun toggleTodo(id: Int) {
-        // TODO: toggle `done` untuk Todo dengan id yang cocok
-        //       (map list, ganti item yang id-nya sama dengan copy(done = !done))
+    fun toggleTodo(id: Int) = _uiState.update { s ->
+        s.copy(todos = s.todos.map { if (it.id == id) it.copy(done = !it.done) else it })
     }
 }
 
@@ -60,13 +61,17 @@ fun Handson3Screen(viewModel: TodoViewModel = viewModel { TodoViewModel() }) {
     val uiState by viewModel.uiState.collectAsState()
 
     Column(modifier = Modifier.padding(16.dp)) {
-        Text("Latihan 3: Todo App dengan ViewModel")
-        Text("Belum diimplementasikan — lengkapi TODO di TodoViewModel dan UI di bawah ini")
-
-        // TODO: Implement UI:
-        //  - OutlinedTextField untuk input (value = uiState.input, onValueChange = viewModel::onInputChange)
-        //  - Button "Tambah" -> viewModel.addTodo()
-        //  - LazyColumn menampilkan uiState.todos, tiap item pakai Row + Checkbox(checked = todo.done,
-        //    onCheckedChange = { viewModel.toggleTodo(todo.id) }) + Text(todo.text)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            OutlinedTextField(uiState.input, viewModel::onInputChange, Modifier.weight(1f))
+            Button(onClick = viewModel::addTodo) { Text("Tambah") }
+        }
+        LazyColumn {
+            items(uiState.todos, key = { it.id }) { todo ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Checkbox(todo.done, onCheckedChange = { viewModel.toggleTodo(todo.id) })
+                    Text(todo.text)
+                }
+            }
+        }
     }
 }
